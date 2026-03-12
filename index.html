@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malla Interactiva - Ciencia de Datos e IA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <i class="fas fa-graduation-cap"></i>
+            Malla Interactiva Ciencia de Datos e IA
+        </div>
+        <div class="navbar-menu">
+            <span class="nav-item">
+                <i class="fas fa-university"></i>
+                UNACH
+            </span>
+            <button class="btn-reset" onclick="resetProgress()">
+                <i class="fas fa-redo"></i> Reiniciar
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Progress Section -->
+    <div class="main-progress-section">
+        <div class="progress-header">
+            <h2><i class="fas fa-chart-line"></i> Progreso General de la Carrera</h2>
+        </div>
+
+        <div class="progress-cards">
+            <!-- Progreso de Asignaturas -->
+            <div class="progress-card">
+                <div class="progress-card-header">
+                    <i class="fas fa-book"></i>
+                    <span>Asignaturas</span>
+                </div>
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" viewBox="0 0 120 120">
+                        <circle class="progress-ring-bg" cx="60" cy="60" r="52"/>
+                        <circle class="progress-ring-fill" id="subjectsRing" cx="60" cy="60" r="52"/>
+                    </svg>
+                    <div class="progress-ring-text">
+                        <span class="progress-ring-percent" id="subjectsPercent">0%</span>
+                    </div>
+                </div>
+                <div class="progress-card-details">
+                    <span id="subjectsCompleted">0</span> / <span id="subjectsTotal">39</span> aprobadas
+                </div>
+            </div>
+
+            <!-- Progreso de Créditos -->
+            <div class="progress-card highlight">
+                <div class="progress-card-header">
+                    <i class="fas fa-award"></i>
+                    <span>Créditos para Egresar</span>
+                </div>
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" viewBox="0 0 120 120">
+                        <circle class="progress-ring-bg" cx="60" cy="60" r="52"/>
+                        <circle class="progress-ring-fill credits" id="creditsRing" cx="60" cy="60" r="52"/>
+                    </svg>
+                    <div class="progress-ring-text">
+                        <span class="progress-ring-percent" id="creditsPercent">0%</span>
+                    </div>
+                </div>
+                <div class="progress-card-details">
+                    <span id="creditsCompleted">0</span> / <span id="creditsTotal">120</span> créditos
+                </div>
+            </div>
+
+            <!-- Semestre Actual -->
+            <div class="progress-card">
+                <div class="progress-card-header">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Avance</span>
+                </div>
+                <div class="semester-display">
+                    <span class="current-semester" id="currentSemester">1</span>
+                    <span class="semester-label">Semestre</span>
+                </div>
+                <div class="progress-card-details">
+                    <span id="semestersCompleted">0</span> / 8 semestres completos
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de progreso lineal -->
+        <div class="linear-progress-container">
+            <div class="linear-progress-labels">
+                <span>Inicio</span>
+                <span>Egreso</span>
+            </div>
+            <div class="linear-progress">
+                <div class="linear-progress-bar" id="mainProgressBar"></div>
+                <div class="linear-progress-markers">
+                    <div class="marker" style="left: 25%;" title="Semestre 2"></div>
+                    <div class="marker" style="left: 50%;" title="Semestre 4"></div>
+                    <div class="marker" style="left: 75%;" title="Semestre 6"></div>
+                </div>
+            </div>
+            <div class="linear-progress-info">
+                <span><i class="fas fa-check-circle"></i> <span id="statsCompleted">0</span> aprobadas</span>
+                <span><i class="fas fa-unlock"></i> <span id="statsAvailable">0</span> disponibles</span>
+                <span><i class="fas fa-lock"></i> <span id="statsLocked">0</span> bloqueadas</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certifications Section -->
+    <div class="certifications-section">
+        <div class="certifications-header">
+            <h3><i class="fas fa-certificate"></i> Áreas de Profundización</h3>
+            <span class="certifications-subtitle">Certificaciones disponibles al completar las asignaturas requeridas</span>
+        </div>
+        <div class="certifications-grid" id="certificationsGrid">
+            <!-- Se genera dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Curriculum Units Progress -->
+    <div class="units-section">
+        <div class="units-header">
+            <h3><i class="fas fa-layer-group"></i> Organización Curricular</h3>
+        </div>
+        <div class="units-grid">
+            <div class="unit-card" id="unitBasica">
+                <div class="unit-icon"><i class="fas fa-seedling"></i></div>
+                <div class="unit-info">
+                    <h4>Unidad Básica</h4>
+                    <span class="unit-semesters">Semestres I - II</span>
+                    <div class="unit-progress">
+                        <div class="unit-progress-bar" id="unitBasicaProgress"></div>
+                    </div>
+                    <span class="unit-status" id="unitBasicaStatus">0/10 asignaturas</span>
+                </div>
+            </div>
+            <div class="unit-card" id="unitProfesional">
+                <div class="unit-icon"><i class="fas fa-cogs"></i></div>
+                <div class="unit-info">
+                    <h4>Unidad Profesional</h4>
+                    <span class="unit-semesters">Semestres III - VI</span>
+                    <div class="unit-progress">
+                        <div class="unit-progress-bar" id="unitProfesionalProgress"></div>
+                    </div>
+                    <span class="unit-status" id="unitProfesionalStatus">0/21 asignaturas</span>
+                </div>
+            </div>
+            <div class="unit-card" id="unitTitulacion">
+                <div class="unit-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="unit-info">
+                    <h4>Unidad de Titulación</h4>
+                    <span class="unit-semesters">Semestres VII - VIII</span>
+                    <div class="unit-progress">
+                        <div class="unit-progress-bar" id="unitTitulacionProgress"></div>
+                    </div>
+                    <span class="unit-status" id="unitTitulacionStatus">0/8 asignaturas</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Semester Headers -->
+    <div class="semester-headers">
+        <div class="semester-header">Semestre I</div>
+        <div class="semester-header">Semestre II</div>
+        <div class="semester-header">Semestre III</div>
+        <div class="semester-header">Semestre IV</div>
+        <div class="semester-header">Semestre V</div>
+        <div class="semester-header">Semestre VI</div>
+        <div class="semester-header">Semestre VII</div>
+        <div class="semester-header">Semestre VIII</div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="malla-container">
+        <div class="malla-grid" id="mallaGrid">
+            <!-- Content will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+        <div class="legend-group">
+            <span class="legend-title">Estado:</span>
+            <div class="legend-item">
+                <div class="legend-color completed"></div>
+                <span>Aprobada</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color available"></div>
+                <span>Disponible</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color locked"></div>
+                <span>Bloqueada</span>
+            </div>
+        </div>
+        <div class="legend-group">
+            <span class="legend-title">Tipo:</span>
+            <div class="legend-item">
+                <div class="legend-color type-fb"></div>
+                <span>Form. Básica</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color type-ft"></div>
+                <span>Form. Teórica</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color type-pp"></div>
+                <span>Praxis Prof.</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color type-emi"></div>
+                <span>Metodología Inv.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Info -->
+    <div class="footer-info">
+        <div class="footer-stats">
+            <div class="footer-stat">
+                <i class="fas fa-clock"></i>
+                <span>Total Horas Carrera: <strong>5,760</strong></span>
+            </div>
+            <div class="footer-stat">
+                <i class="fas fa-book-open"></i>
+                <span>Total Asignaturas: <strong>39</strong></span>
+            </div>
+            <div class="footer-stat">
+                <i class="fas fa-award"></i>
+                <span>Total Créditos: <strong>120</strong></span>
+            </div>
+        </div>
+        <div class="footer-note">
+            Universidad Nacional de Chimborazo - Carrera de Ciencia de Datos e Inteligencia Artificial
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-save"></i> Progreso guardado automáticamente
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

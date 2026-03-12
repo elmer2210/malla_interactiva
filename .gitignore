@@ -1,0 +1,26 @@
+# Claude Code
+.claude/
+
+# PDF (documento de referencia, no necesario en el repo)
+*.pdf
+
+# Sistema operativo - Windows
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Sistema operativo - macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editores
+.vscode/
+.idea/
+*.suo
+*.user
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
